@@ -1,0 +1,134 @@
+{
+"Badan Pengawasan Keuangan dan Pembangunan": {
+"logo": "logo/bpkp.webp",
+"color": "#2d509d",
+"w": 160,
+"h": 160
+},
+"Badan Pemeriksa Keuangan": {
+"logo": "logo/bpk.webp",
+"color": "#bfa340",
+"w": 160,
+"h": 160
+},
+"Badan Gizi Nasional": {
+"logo": "logo/bgn.webp",
+"color": "#a98940",
+"w": 160,
+"h": 160
+},
+"Badan Intelijen Negara": {
+"logo": "logo/bin.webp",
+"color": "#c8c00d",
+"w": 160,
+"h": 160
+},
+"Badan Pusat Statistik": {
+"logo": "logo/bps.webp",
+"color": "#0195df",
+"w": 160,
+"h": 160
+},
+"Badan Siber dan Sandi Negara": {
+"logo": "logo/bssn.webp",
+"color": "#103f60",
+"w": 160,
+"h": 160
+},
+"Kejaksaan Republik Indonesia": {
+"logo": "logo/kejagung.webp",
+"color": "#128744",
+"w": 160,
+"h": 160
+},
+"Kementerian Agama": {
+"logo": "logo/kemenag.webp",
+"color": "#036116",
+"w": 160,
+"h": 160
+},
+"Kementerian Hak Asasi Manusia": {
+"logo": "logo/kemenham.webp",
+"color": "#3b6ba2",
+"w": 160,
+"h": 160
+},
+"Kementerian Hukum": {
+"logo": "logo/kemenkum.webp",
+"color": "#192f5d",
+"w": 160,
+"h": 160
+},
+"Kementerian Imigrasi dan Pemasyarakatan": {
+"logo": "logo/kemenimipas.webp",
+"color": "#cba751",
+"w": 160,
+"h": 160
+},
+"Kementerian Kehutanan": {
+"logo": "logo/kemenhut.webp",
+"color": "#009b34",
+"w": 160,
+"h": 160
+},
+"Kementerian Kelautan dan Perikanan": {
+"logo": "logo/kkp.webp",
+"color": "#2f308c",
+"w": 160,
+"h": 160
+},
+"Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional": {
+"logo": "logo/kemendukbangga.webp",
+"color": "#e4c25a",
+"w": 160,
+"h": 160
+},
+"Kementerian Kesehatan": {
+"logo": "logo/kemenkes.webp",
+"color": "#08baa5",
+"w": 160,
+"h": 160
+},
+"Kementerian Keuangan": {
+"logo": "logo/kemenkeu.webp",
+"color": "#125ca4",
+"w": 160,
+"h": 160
+},
+"Kementerian Koperasi": {
+"logo": "logo/kemenkop.webp",
+"color": "#005266",
+"w": 160,
+"h": 160
+},
+"Kementerian Luar Negeri": {
+"logo": "logo/kemlu.webp",
+"color": "#e7b926",
+"w": 160,
+"h": 160
+},
+"Kementerian Pendidikan Dasar dan Menengah": {
+"logo": "logo/kemendikdasmen.webp",
+"color": "#256eab",
+"w": 160,
+"h": 160
+},
+"Kementerian Pertanian": {
+"logo": "logo/kementan.webp",
+"color": "#f9e202",
+"w": 160,
+"h": 160
+},
+"Kepolisian Negara": {
+"logo": "logo/polri.webp",
+"color": "#b39111",
+"w": 160,
+"h": 160
+},
+"Mahkamah Agung RI": {
+"logo": "logo/ma.webp",
+"color": "#ac9515",
+"w": 160,
+"h": 160
+}
+}

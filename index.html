@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar CASN by KancilHit4m</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, but friendly: a daily recruitment board people check on their phone
+   IDEA the agency board in a job fair hall: every instansi shown by its own emblem and colour, queues drawn as bars
+   PICTURE ledger of applicants per instansi, each bar in the agency's own logo colour, logo at the row start
+   COLOUR deep CASN blue band, tiles in mint/sky/amber/rose/lilac, warm orange for Kalsel, island colours for provinces
+   TYPE Space Grotesk 700 display + Inter text
+   LAYOUT laptop: blue band with title, five tinted figure tiles, ledger panel; phone: title, tiles 2-up, ledger rows stacked */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1220);--ink:light-dark(#111827,#eef1f8);--mute:light-dark(#4b5563,#a3acc2);--line:light-dark(#e5e7eb,#262d42);--panel:light-dark(#ffffff,#151a2b);
+--hero:light-dark(#123c8c,#0f1d47);--heroink:#ffffff;--blue:light-dark(#1d4ed8,#7c9bff);--orange:light-dark(#ea580c,#ff9a4d);
+--mint:light-dark(#dcfce7,#12301f);--sky:light-dark(#e0f2fe,#102a3d);--amber:light-dark(#fef3c7,#33290d);--rose:light-dark(#ffe4e6,#3a1620);--lilac:light-dark(#ede9fe,#241c40);
+--t-sky:light-dark(#f0f7ff,#111a30);--t-warm:light-dark(#fff4ec,#1f160f);--t-mint:light-dark(#effbf4,#0f1c17);--t-lilac:light-dark(#f6f4ff,#161427);
+--good:light-dark(#15803d,#4ade80);--mid:light-dark(#b45309,#fbbf24);--bad:light-dark(#be123c,#fb7185)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(30px,4.4vw,50px);font-weight:700;text-wrap:balance;max-width:24ch}
+h2{font-size:clamp(24px,3vw,34px);font-weight:700;text-wrap:balance;max-width:30ch}
+h3{font-size:19px;font-weight:700}
+a{color:inherit}
+img{max-width:100%}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--hero);color:var(--heroink)}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:14px;margin-bottom:28px}
+nav b{font:700 19px "Space Grotesk",Inter,sans-serif;margin-right:auto;display:flex;align-items:center;gap:8px}
+nav b::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px color-mix(in srgb,var(--orange) 35%,transparent)}
+nav a{text-decoration:none;opacity:.9;padding:6px 0}nav a:hover{opacity:1;text-decoration:underline}
+.lead{font-size:17px;max-width:70ch;margin:14px 0 0;opacity:.95}
+.unof{display:inline-block;margin-top:12px;font-size:13px;background:color-mix(in srgb,#fff 14%,transparent);padding:3px 10px;border-radius:999px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:10px;margin-top:26px}
+.fig1{padding:14px 16px;border-radius:10px;color:var(--ink)}
+.fig1:nth-child(1){background:var(--mint)}.fig1:nth-child(2){background:var(--sky)}.fig1:nth-child(3){background:var(--amber)}.fig1:nth-child(4){background:var(--lilac)}.fig1:nth-child(5){background:var(--rose)}
+.fig1 .n{font:700 clamp(26px,3vw,36px)/1.1 "Space Grotesk",Inter,sans-serif;white-space:nowrap}
+.fig1 .l{font-size:14px;font-weight:600}
+.fig1 .d{font-size:13px;color:var(--mute)}
+.ledger{background:var(--panel);color:var(--ink);border-radius:12px;margin-top:22px;padding:18px clamp(12px,2vw,22px) 10px}
+.lhead{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;justify-content:space-between;margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+button,select,input{font:inherit;font-size:16px;color:var(--ink)}
+.seg button,.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.chip[aria-pressed=true]{background:var(--orange);color:#fff;border-color:var(--orange)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.lg{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 1px var(--line);flex:none}
+.lg img{width:28px;height:28px;object-fit:contain}
+.row{display:grid;grid-template-columns:36px minmax(0,14em) minmax(0,1fr) 8.6em 5em 4.4em;grid-template-areas:"lg nm br vl ku ra";gap:4px 12px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.row.h{font-size:13px;color:var(--mute);border-top:0;padding-top:0}
+.row .lg{grid-area:lg}.row .nm{grid-area:nm;line-height:1.25}.row .bar{grid-area:br}.row .vl{grid-area:vl}.row .ku{grid-area:ku}.row .ra{grid-area:ra}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.vl small{color:var(--mute)}
+.bar{position:relative;height:20px;background:color-mix(in srgb,var(--c,var(--blue)) 12%,var(--panel));border-radius:4px;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,var(--c,var(--blue)) 45%,var(--panel));border-radius:4px}
+.bar i+i{background:var(--c,var(--blue))}
+.rt{display:inline-block;padding:2px 8px;border-radius:6px;font-size:13px;font-weight:700;color:#fff}
+.r0{background:var(--good)}.r1{background:var(--mid)}.r2{background:var(--bad)}
+:root[data-theme=dark] .rt,.rt{text-shadow:none}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mute);margin:6px 0 4px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+.note{font-size:13px;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);margin-top:24px}
+.trend{background:var(--t-sky)}
+.kal{background:var(--t-warm)}
+.kal h2 em{font-style:normal;color:var(--orange)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.hb{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.8em;gap:4px 10px;align-items:center;font-size:14px;padding:4px 0}
+.hb .bar{height:16px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font-weight:600;color:var(--mute);font-size:13px;text-align:left}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+td .in{display:flex;align-items:center;gap:8px}td .lg{width:28px;height:28px}td .lg img{width:22px;height:22px}
+.scroll{overflow-x:auto}
+.fig{position:relative;min-height:230px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--panel);stroke-width:4px;font:13px Inter,sans-serif;fill:var(--ink)}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:10px;margin:18px 0 10px}
+.filters label{display:grid;gap:3px;font-size:13px;color:var(--mute)}
+.filters input,.filters select{border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px;background:var(--panel);width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.res{border-top:2px solid var(--blue)}
+.it{border-bottom:1px solid var(--line)}
+.it>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:40px minmax(0,1fr) auto;grid-template-rows:auto 1fr;gap:2px 14px;width:100%;padding:12px 4px;cursor:pointer;align-items:start}
+.it>button:hover{background:color-mix(in srgb,var(--blue) 5%,transparent)}
+.it>button:focus-visible{outline:3px solid var(--orange)}
+.it .lg{grid-row:span 2;margin-top:2px}
+.it .j{font-weight:600}
+.it .s{font-size:14px;color:var(--mute);grid-column:2}
+.it .k{grid-row:span 2;grid-column:3;grid-row-start:1;text-align:right}
+.it .k b{font:700 22px "Space Grotesk",Inter,sans-serif;display:block;white-space:nowrap;color:var(--blue)}
+.it .k small{font-size:13px;color:var(--mute);white-space:nowrap}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:13px;font-weight:600;color:var(--ink);background:color-mix(in srgb,var(--c) 20%,var(--bg));margin-right:4px}
+.det{padding:0 4px 14px 58px;font-size:14px}
+.det dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:4px 12px;margin:0}
+.det dt{color:var(--mute)}.det dd{margin:0}
+.ks{color:var(--orange);font-weight:600}
+.more{margin:16px auto 0;display:block;border:0;background:var(--blue);color:#fff;border-radius:999px;padding:10px 24px;min-height:44px;cursor:pointer;font-weight:600}
+.kal .more{background:var(--orange)}
+.prog{font-size:14px;color:var(--mute);padding:16px 0}
+.prov{background:var(--t-mint)}
+.isl{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);margin:8px 0 0}
+.isl i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+.hb.ks span:first-child{color:var(--orange);font-weight:700}
+.sched{display:grid;grid-template-columns:repeat(auto-fit,minmax(17em,1fr));gap:0 28px;margin-top:18px}
+.sch{display:grid;grid-template-columns:14px 8.6em minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.sch i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.sch b{font-family:"Space Grotesk",Inter,sans-serif;white-space:nowrap}
+.sch.now{background:color-mix(in srgb,var(--c) 14%,transparent);border-radius:8px;padding-inline:8px;font-weight:600}
+.meth-b{background:var(--t-lilac)}
+.meth{display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:12px 32px;margin-top:16px;font-size:15px}
+.meth p{margin:0}
+footer{font-size:13px;color:var(--mute)}
+@media(max-width:720px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+.fig1:last-child:nth-child(odd){grid-column:1/-1}
+.row{grid-template-columns:36px minmax(0,1fr) auto;grid-template-areas:"lg nm ra" "lg br br" "lg vl ku";font-size:14px;gap:4px 10px}
+.row.h{display:none}.row .ku::before{content:"kursi ";color:var(--mute)}.row .vl{text-align:left}
+.hb{grid-template-columns:minmax(0,8em) minmax(0,1fr) 3em}.det{padding-left:4px}.det dl{grid-template-columns:minmax(0,1fr)}.det dt{margin-top:4px}nav{margin-bottom:18px}
+.it>button{grid-template-columns:36px minmax(0,1fr) auto;gap:2px 10px}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .5s ease-out}}
+</style>
+</head>
+<body>
+<header class="top band" id="atas">
+<div class="wrap">
+<nav aria-label="Bagian halaman"><b>Radar CASN <span style="font-weight:500;opacity:.85">by KancilHit4m</span></b><a href="#instansi">Pelamar per instansi</a><a href="#kalsel">Kalimantan Selatan</a><a href="#cari">Cari formasi</a><a href="#provinsi">Per provinsi</a><a href="#jadwal">Jadwal</a><a href="#metode">Catatan data</a></nav>
+<h1 id="judul">Memuat data pelamar CPNS 2026…</h1>
+<p class="lead" id="sub"></p>
+<span class="unof">Situs tidak resmi · data dari SSCASN dan rilis BKN</span>
+<div class="figs" id="figs"></div>
+<section class="ledger" id="instansi" aria-labelledby="ledh">
+<div class="lhead"><h3 id="ledh">Di instansi mana pelamar sudah menumpuk</h3>
+<div class="seg" role="group" aria-label="Urutkan"><button data-s="p" aria-pressed="true">Pelamar terbanyak</button><button data-s="r" aria-pressed="false">Paling ketat</button><button data-s="l" aria-pressed="false">Paling longgar</button></div></div>
+<div class="key"><span><i style="background:var(--blue)"></i>Warna pekat: sudah submit</span><span><i style="background:color-mix(in srgb,var(--blue) 45%,var(--panel))"></i>Warna muda: baru mendaftar</span><span>Warna batang mengikuti warna logo instansi</span><span>Rasio = pelamar ÷ kursi: <span class="rt r0">&lt;1</span> <span class="rt r1">1–10</span> <span class="rt r2">&gt;10</span></span></div>
+<div id="led"></div>
+<p class="note" id="ledsrc"></p>
+</section>
+</div>
+</header>
+
+<section class="band trend" aria-labelledby="trh">
+<div class="wrap grid2" style="margin-top:0">
+<div><h2 id="trh">Laju pendaftaran</h2><p id="trtext"></p><p class="note">Satu titik per rilis data BKN. Titik baru ditambahkan setiap hari saat data diperbarui.</p></div>
+<div class="panel"><div class="fig" id="trend"><svg aria-label="Grafik jumlah pelamar dari waktu ke waktu" role="img"></svg></div></div>
+</div>
+</section>
+
+<section class="band kal" id="kalsel" aria-labelledby="kh">
+<div class="wrap">
+<h2 id="kh">Kalimantan Selatan</h2>
+<p id="ktext" class="lead" style="opacity:1"></p>
+<div class="grid2">
+<div class="panel"><h3>Kursi per kabupaten/kota</h3><p class="note">Kantor tingkat provinsi (Polda, BKSDA, Balai, Perwakilan) dihitung terpisah.</p><div id="kkab" class="prog">Memuat formasi…</div></div>
+<div class="panel"><h3>Instansi yang membuka formasi di Kalsel</h3><p class="note">Rasio adalah angka nasional instansi; BKN tidak merilis pelamar per lokasi.</p><div class="scroll" id="kins"></div></div>
+</div>
+<button class="more" id="kgo" type="button">Lihat semua formasi Kalsel</button>
+</div>
+</section>
+
+<section class="band" id="cari" aria-labelledby="ch">
+<div class="wrap">
+<h2 id="ch">Cari formasi</h2>
+<p class="note" id="csrc"></p>
+<div class="filters">
+<label>Jabatan, jurusan, atau lokasi<input id="q" type="search" placeholder="mis. statistisi, S-1 hukum, Banjarbaru" autocomplete="off"></label>
+<label>Instansi<select id="fi"></select></label>
+<label>Provinsi<select id="fp"></select></label>
+<label>Kabupaten/kota<select id="fk"></select></label>
+<label>Jenjang pendidikan<select id="fg"></select></label>
+<label>Jenis formasi<select id="fj"></select></label>
+<label>Urutkan<select id="fs"><option value="k">Kursi terbanyak</option><option value="r">Rasio instansi terendah</option><option value="g">Gaji tertinggi</option><option value="a">Nama jabatan A–Z</option></select></label>
+</div>
+<div class="chips" role="group" aria-label="Pintasan"><button class="chip" data-c="ks" aria-pressed="false">Kalsel saja</button><button class="chip" data-c="slta" aria-pressed="false">Lulusan SLTA</button><button class="chip" data-c="s1" aria-pressed="false">S-1/D-IV</button><button class="chip" data-c="reset" aria-pressed="false">Reset</button></div>
+<div id="count" class="prog">Memuat 21 ribu formasi…</div>
+<div class="res" id="res"></div>
+<button class="more" id="more" type="button" hidden>Tampilkan 40 lagi</button>
+</div>
+</section>
+
+<section class="band prov" id="provinsi" aria-labelledby="ph">
+<div class="wrap">
+<h2 id="ph">Sebaran kursi per provinsi</h2>
+<p class="note">Lokasi dibaca otomatis dari nama unit penempatan. Warna menunjukkan pulau; Kalimantan Selatan ditandai oranye.</p>
+<div class="isl" id="isl"></div>
+<div class="panel" style="margin-top:14px"><div id="prov" class="prog">Memuat formasi…</div></div>
+</div>
+</section>
+
+<section class="band" id="jadwal" aria-labelledby="jh">
+<div class="wrap">
+<h2 id="jh">Jadwal Seleksi CASN Nasional 2026</h2>
+<p class="note">Sumber: timeline di sscasn.bkn.go.id. Tahap yang sedang berjalan disorot.</p>
+<div class="isl" id="phl"></div>
+<div class="sched" id="sched"></div>
+</div>
+</section>
+
+<section class="band meth-b" id="metode" aria-labelledby="mh">
+<div class="wrap">
+<h2 id="mh">Catatan tentang data</h2>
+<div class="meth">
+<p><b>Pelamar per formasi tidak dipublikasikan.</b> Selama pendaftaran, BKN hanya merilis jumlah pelamar dan submit per instansi. Rasio pada setiap formasi di halaman ini adalah rasio nasional instansinya, bukan jumlah pesaing di jabatan itu. Angka per jabatan baru muncul di SSCASN setelah verifikasi administrasi (kolom "Jumlah Lulus Verifikasi").</p>
+<p><b>Formasi</b> diambil langsung dari API publik SSCASN BKN (event Seleksi CASN Nasional 2026) dan diperbarui setiap hari. Event Sekolah Rakyat dan Guru Agama Sekolah Rakyat tidak termasuk, sehingga total kursi di sini lebih kecil dari 154.052 yang diumumkan KemenPANRB.</p>
+<p><b>Pelamar dan submit</b> berasal dari rilis BKN (Instagram/X @bkngoid) sebagaimana dikutip media; sumber setiap titik tercantum di bawah tabel. "Pelamar" adalah yang sudah memilih formasi; "submit" adalah yang sudah menyelesaikan pendaftaran.</p>
+<p><b>Lokasi</b> dipetakan dari teks unit penempatan ke provinsi dan kabupaten/kota. Sekitar seperempat formasi adalah unit pusat atau balai lintas wilayah tanpa lokasi tegas; formasi itu masuk "Pusat / lokasi tidak spesifik". Logo instansi diambil dari portal SSCASN. Selalu cek detail resmi di <a href="https://sscasn.bkn.go.id/daftar-formasi/">sscasn.bkn.go.id/daftar-formasi</a>.</p>
+</div>
+<footer style="margin-top:28px" id="foot"></footer>
+</div>
+</section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n==null?'–':Number(n).toLocaleString('id-ID');
+const f1=n=>n==null||!isFinite(n)?'–':n.toLocaleString('id-ID',{maximumFractionDigits:n<10?1:0});
+const rp=n=>n?'Rp'+(n/1e6).toLocaleString('id-ID',{maximumFractionDigits:1})+' jt':'–';
+const MON=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const when=ts=>{const w=new Date(new Date(ts).getTime()+7*36e5);return `${w.getUTCDate()} ${MON[w.getUTCMonth()]} ${w.getUTCFullYear()}, ${String(w.getUTCHours()).padStart(2,'0')}.${String(w.getUTCMinutes()).padStart(2,'0')} WIB`};
+const short=n=>String(n).replace(/^Kementerian Kependudukan Dan Pembangunan Keluarga\/.*$/i,'Kemendukbangga/BKKBN').replace(/^Kementerian /,'Kemen. ').replace(/^Kejaksaan Republik Indonesia$/,'Kejaksaan RI').replace(/^Kepolisian Negara.*$/i,'Polri');
+const rcls=r=>r==null?'':r<1?'r0':r<10?'r1':'r2';
+const rchip=r=>r==null?'<span class="note">–</span>':`<span class="rt ${rcls(r)}">${esc(f1(r))}</span>`;
+const CLOSE=new Date('2026-12-21T23:59:59+07:00');
+let H,F,I={},ratio={},sortMode='p';
+const info=n=>I[String(n).toLowerCase()]||{};
+const col=n=>{const c=info(n).color;return /^#[0-9a-f]{6}$/i.test(c||'')?c:'#1d4ed8'};
+const logo=n=>{const l=info(n).logo;return `<span class="lg">${l&&/^logo\/[a-z0-9_-]+\.webp$/.test(l)?`<img src="${l}" alt="" loading="lazy" width="28" height="28">`:''}</span>`};
+
+function headline(){
+  const P=H.pelamar,last=[...P].reverse().find(x=>x.rows)||P[P.length-1],latest=P[P.length-1],prev=P[P.length-2];
+  const FD=H.formasi[H.formasi.length-1];
+  const insK={};for(const[k,v]of Object.entries(FD.ins))insK[k.toLowerCase()]=v;
+  const rows=(last.rows||[]).map(([n,p,s])=>{const k=insK[n.toLowerCase()]||[0,0];return{n,p,s,f:k[0],k:k[1],r:k[1]?p/k[1]:null}});
+  for(const r of rows)ratio[r.n.toLowerCase()]=r.r;
+  const pct=latest.submit!=null?latest.submit/latest.total*100:null;
+  const days=Math.max(0,Math.ceil((CLOSE-Date.now())/864e5));
+  $('#judul').textContent=`${fmt(latest.total)} orang sudah melamar CPNS 2026${pct!=null?`, baru ${f1(pct)}% yang submit`:''}`;
+  $('#sub').textContent=`Data pelamar BKN per ${when(latest.ts)}. Formasi SSCASN diambil ${when(FD.fetched_at)}. Pendaftaran ditutup 21 Desember 2026${days?`, ${days} hari lagi`:''}.`;
+  const dP=prev?latest.total-prev.total:null;
+  const figs=[[fmt(latest.total),'pelamar',dP!=null?`+${fmt(dP)} sejak ${when(prev.ts).split(',')[0]}`:''],[fmt(latest.submit),'sudah submit',pct!=null?`${f1(pct)}% dari pelamar`:''],[fmt(FD.formasi),'formasi',`${fmt(Object.keys(FD.ins).length)} instansi pusat`],[fmt(FD.kebutuhan),'kursi (kebutuhan)',`${f1(latest.total/FD.kebutuhan)} pelamar per kursi`],[fmt(FD.kalsel_kebutuhan),'kursi di Kalsel',`${fmt(FD.kalsel_formasi)} formasi`]];
+  $('#figs').innerHTML=figs.map(([n,l,d])=>`<div class="fig1"><div class="n">${esc(n)}</div><div class="l">${esc(l)}</div><div class="d">${esc(d)}</div></div>`).join('');
+  const draw=()=>{
+    const s=[...rows].sort(sortMode==='p'?(a,b)=>b.p-a.p:sortMode==='r'?(a,b)=>(b.r??-1)-(a.r??-1):(a,b)=>(a.r??1e9)-(b.r??1e9));
+    const mx=Math.max(...rows.map(r=>r.p));
+    $('#led').innerHTML=`<div class="row h"><span></span><span>Instansi</span><span>Pelamar</span><span class="num">Pelamar (submit)</span><span class="num">Kursi</span><span class="num">Rasio</span></div>`+s.map(r=>`<div class="row" style="--c:${col(r.n)}">${logo(r.n)}<span class="nm" title="${esc(r.n)}">${esc(short(r.n))}</span><div class="bar" aria-hidden="true"><i style="width:${r.p/mx*100}%"></i><i style="width:${r.s/mx*100}%"></i></div><span class="num vl">${esc(fmt(r.p))} <small>(${esc(fmt(r.s))})</small></span><span class="num ku">${esc(fmt(r.k))}</span><span class="num ra">${rchip(r.r)}</span></div>`).join('');
+  };
+  document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{sortMode=b.dataset.s;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+  draw();
+  $('#ledsrc').innerHTML=`Sumber pelamar: ${esc(last.src)}, per ${esc(when(last.ts))}${last.url?` (<a href="${esc(last.url)}">artikel</a>)`:''}. Kursi: jumlah kebutuhan di SSCASN.`;
+  const top=[...rows].filter(r=>r.r!=null).sort((a,b)=>b.r-a.r),lo=top[top.length-1];
+  $('#trtext').textContent=`Persaingan sangat timpang antarinstansi: ${short(top[0].n)} sudah ${f1(top[0].r)} pelamar per kursi, sementara ${short(lo.n)} baru ${f1(lo.r)}. Instansi dengan rasio di bawah 1 masih punya lebih banyak kursi daripada pelamar.`;
+  trend();
+}
+function trend(){
+  const s=$('#trend svg'),P=H.pelamar;
+  const draw=()=>{
+    const W=s.clientWidth,Hh=s.clientHeight,m={l:12,r:16,t:26,b:48};
+    if(!W)return;
+    const t0=new Date('2026-11-27T00:00:00+07:00').getTime(),t1=CLOSE.getTime();
+    const mx=Math.max(...P.map(p=>p.total))*1.15;
+    const x=t=>m.l+(t-t0)/(t1-t0)*(W-m.l-m.r),y=v=>Hh-m.b-(v/mx)*(Hh-m.t-m.b);
+    let g=`<rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${Hh-m.t-m.b}" fill="var(--t-sky)" rx="6"/><line x1="${m.l}" x2="${W-m.r}" y1="${Hh-m.b}" y2="${Hh-m.b}" stroke="var(--line)"/>`;
+    const ticks=[['2026-11-27','27 Nov'],['2026-12-07','7 Des'],['2026-12-14','14 Des'],['2026-12-21','21 Des']];
+    ticks.forEach(([d,l],i)=>{if(W<420&&i%2)return;const xx=x(new Date(d+'T00:00:00+07:00').getTime());g+=`<line x1="${xx}" x2="${xx}" y1="${Hh-m.b}" y2="${Hh-m.b+5}" stroke="var(--mute)"/><text x="${xx}" y="${Hh-m.b+20}" text-anchor="${i===ticks.length-1?'end':i?'middle':'start'}">${l}</text>`});
+    const nx=x(Date.now());if(Date.now()<t1)g+=`<line x1="${nx}" x2="${nx}" y1="${m.t}" y2="${Hh-m.b}" stroke="var(--orange)" stroke-dasharray="3 4"/><text x="${nx}" y="${Hh-m.b+37}" text-anchor="middle" fill="var(--orange)">hari ini</text>`;
+    const pts=P.map(p=>[x(new Date(p.ts).getTime()),y(p.total),p]);
+    g+=`<polygon fill="color-mix(in srgb,var(--blue) 18%,transparent)" points="${pts[0][0]},${Hh-m.b} ${pts.map(p=>p[0]+','+p[1]).join(' ')} ${pts[pts.length-1][0]},${Hh-m.b}"/>`;
+    g+=`<polyline fill="none" stroke="var(--blue)" stroke-width="3" points="${pts.map(p=>p[0]+','+p[1]).join(' ')}"/>`;
+    const SP=P.filter(p=>p.submit!=null),sp=SP.map(p=>[x(new Date(p.ts).getTime()),y(p.submit)]);
+    if(sp.length>1)g+=`<polyline fill="none" stroke="var(--good)" stroke-width="2.5" points="${sp.map(p=>p.join(',')).join(' ')}"/>`;
+    sp.forEach(p=>g+=`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="var(--good)"/>`);
+    pts.forEach(([a,b,p],i)=>{g+=`<circle cx="${a}" cy="${b}" r="5.5" fill="var(--blue)"/>`;if(i===pts.length-1)g+=`<text x="${a+9}" y="${b-8}" fill="var(--blue)">${fmt(p.total)} pelamar</text>`});
+    const ls=sp[sp.length-1];if(ls)g+=`<text x="${ls[0]+9}" y="${ls[1]+16}" fill="var(--good)">${fmt(SP[SP.length-1].submit)} submit</text>`;
+    s.innerHTML=g;
+  };
+  const ro=new ResizeObserver(draw);ro.observe(s);
+}
+
+const st={q:'',i:'',p:'',k:'',g:'',j:'',s:'k',n:40};
+try{Object.assign(st,JSON.parse(localStorage.getItem('radarcasn')||'{}'),{n:40})}catch(e){}
+let idx=[],KS=-1;
+const ISL=[['Sumatera','#e11d48',0,9],['Jawa','#2563eb',10,15],['Bali & Nusa Tenggara','#f59e0b',16,18],['Kalimantan','#16a34a',19,23],['Sulawesi','#7c3aed',24,29],['Maluku & Papua','#0891b2',30,37],['Pusat / tidak spesifik','#94a3b8',38,38]];
+const islOf=i=>ISL.find(z=>i>=z[2]&&i<=z[3])||ISL[6];
+function prepF(){
+  const L=F.lists;KS=L.prov.indexOf('Kalimantan Selatan');
+  idx=F.rows.map((r,i)=>{const g=L.lokgeo[r[4]];return{i,r,p:g[0],k:g[1],txt:(L.jab[r[1]]+' '+L.pend[r[3]]+' '+L.lok[r[4]]+' '+L.kab[g[1]]+' '+L.prov[g[0]]).toLowerCase(),ra:ratio[L.ins[r[0]].toLowerCase()]}});
+  const opt=(el,arr,all,sel)=>{el.innerHTML=`<option value="">${all}</option>`+arr.map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join('');el.value=sel};
+  opt($('#fi'),L.ins.map((n,i)=>[i,short(n)]).sort((a,b)=>a[1].localeCompare(b[1])),'Semua instansi',st.i);
+  opt($('#fp'),L.prov.map((n,i)=>[i,n]),'Semua provinsi',st.p);
+  opt($('#fg'),[...new Set(L.grp.flatMap(g=>g.split(' | ')))].map(g=>[g,g]),'Semua jenjang',st.g);
+  opt($('#fj'),L.jf.map((n,i)=>[i,n]),'Semua jenis',st.j);
+  $('#fs').value=st.s;$('#q').value=st.q;
+  kabOpts();
+  $('#csrc').textContent=`${fmt(F.rows.length)} formasi dari SSCASN BKN, diambil ${when(F.fetched_at)}.`;
+}
+function kabOpts(){
+  const L=F.lists,el=$('#fk');
+  if(st.p===''){el.innerHTML='<option value="">Pilih provinsi dulu</option>';el.disabled=true;st.k='';return}
+  el.disabled=false;const set=new Set(idx.filter(x=>x.p==st.p).map(x=>x.k));
+  el.innerHTML='<option value="">Semua kab/kota</option>'+[...set].map(k=>[k,L.kab[k]]).sort((a,b)=>a[1].localeCompare(b[1])).map(([v,l])=>`<option value="${v}">${esc(l)}</option>`).join('');
+  el.value=set.has(+st.k)?st.k:'';st.k=el.value;
+}
+function kalsel(){
+  const L=F.lists,ks=idx.filter(x=>x.p===KS),kab={},ins={};
+  for(const x of ks){const kn=L.kab[x.k];kab[kn]=(kab[kn]||0)+x.r[6];const n=L.ins[x.r[0]];(ins[n]=ins[n]||[0,0])[0]++;ins[n][1]+=x.r[6]}
+  const kk=Object.entries(kab).sort((a,b)=>b[1]-a[1]),mx=kk[0][1],totK=ks.reduce((a,x)=>a+x.r[6],0);
+  const topI=Object.entries(ins).sort((a,b)=>b[1][1]-a[1][1]);
+  $('#kh').innerHTML=`Kalimantan Selatan: <em>${esc(fmt(totK))} kursi</em> di ${esc(fmt(ks.length))} formasi`;
+  $('#ktext').textContent=`${Object.keys(ins).length} instansi pusat membuka formasi di Kalsel. Terbanyak ${short(topI[0][0])} (${fmt(topI[0][1][1])} kursi), lalu ${short(topI[1][0])} (${fmt(topI[1][1][1])}). Kalsel menampung ${f1(totK/F.rows.reduce((a,r)=>a+r[6],0)*100)}% kursi nasional.`;
+  const warm=['#ea580c','#f59e0b','#e11d48','#d97706','#c2410c'];
+  $('#kkab').className='';
+  $('#kkab').innerHTML=kk.map(([n,v],i)=>`<div class="hb" style="--c:${warm[i%warm.length]}"><span>${esc(n)}</span><div class="bar"><i style="width:${v/mx*100}%;background:var(--c)"></i></div><span class="num">${esc(fmt(v))}</span></div>`).join('');
+  $('#kins').innerHTML=`<table><thead><tr><th>Instansi</th><th class="num">Formasi</th><th class="num">Kursi</th><th class="num">Rasio nasional</th></tr></thead><tbody>${topI.map(([n,[f,k]])=>`<tr><td><span class="in">${logo(n)}${esc(short(n))}</span></td><td class="num">${esc(fmt(f))}</td><td class="num">${esc(fmt(k))}</td><td class="num">${rchip(ratio[n.toLowerCase()])}</td></tr>`).join('')}</tbody></table>`;
+}
+function provinces(){
+  const L=F.lists,a=L.prov.map(()=>[0,0]);
+  for(const x of idx){a[x.p][0]++;a[x.p][1]+=x.r[6]}
+  const PU=L.prov.length-1,rows=a.map((v,i)=>[i,...v]).filter(r=>r[0]!==PU).sort((p,q)=>q[2]-p[2]),mx=rows[0][2];
+  $('#isl').innerHTML=ISL.slice(0,6).map(([n,c])=>`<span><i style="background:${c}"></i>${esc(n)}</span>`).join('')+`<span><i style="background:var(--orange)"></i>Kalimantan Selatan</span>`;
+  $('#prov').className='';
+  $('#prov').innerHTML=`<p class="note" style="margin:0 0 10px">Tidak termasuk ${esc(fmt(a[PU][1]))} kursi di unit pusat atau balai lintas wilayah tanpa lokasi tegas (${esc(fmt(a[PU][0]))} formasi).</p>`+rows.map(([i,f,k])=>{const c=i===KS?'var(--orange)':islOf(i)[1];return `<div class="hb${i===KS?' ks':''}" style="--c:${c}"><span>${esc(L.prov[i])}</span><div class="bar"><i style="width:${k/mx*100}%;background:var(--c)"></i></div><span class="num">${esc(fmt(k))}</span></div>`}).join('');
+}
+function filtered(){
+  const q=st.q.trim().toLowerCase().split(/\s+/).filter(Boolean),L=F.lists;
+  const a=idx.filter(x=>(st.i===''||x.r[0]==st.i)&&(st.p===''||x.p==st.p)&&(st.k===''||x.k==st.k)&&(st.j===''||x.r[5]==st.j)&&(st.g===''||L.grp[x.r[2]].split(' | ').includes(st.g))&&q.every(w=>x.txt.includes(w)));
+  const by={k:(p,r)=>r.r[6]-p.r[6],r:(p,r)=>(p.ra??1e9)-(r.ra??1e9)||r.r[6]-p.r[6],g:(p,r)=>(r.r[9]||0)-(p.r[9]||0),a:(p,r)=>L.jab[p.r[1]].localeCompare(L.jab[r.r[1]])}[st.s];
+  return a.sort(by);
+}
+function search(){
+  try{localStorage.setItem('radarcasn',JSON.stringify(st))}catch(e){}
+  const L=F.lists,a=filtered(),kur=a.reduce((s,x)=>s+x.r[6],0);
+  $('#count').className='note';
+  $('#count').textContent=a.length?`${fmt(a.length)} formasi, ${fmt(kur)} kursi. Klik formasi untuk melihat jurusan dan rincian.`:'Tidak ada formasi yang cocok. Coba kata kunci lain atau kosongkan filter.';
+  $('#res').innerHTML=a.slice(0,st.n).map(x=>{const r=x.r,n=L.ins[r[0]],seg=L.lok[r[4]].split('|').map(s=>s.trim());return `<div class="it"><button aria-expanded="false" data-i="${x.i}">${logo(n)}<span class="j">${esc(L.jab[r[1]])}</span><span class="k"><b>${esc(fmt(r[6]))}</b><small>kursi</small></span><span class="s"><span class="pill" style="--c:${col(n)}">${esc(short(n))}</span>${esc(seg[seg.length-1])}<br><span class="${x.p===KS?'ks':''}">${esc(L.kab[x.k]!=='-'?L.kab[x.k]+', ':'')}${esc(L.prov[x.p])}</span> · ${esc(L.grp[r[2]])} · rasio instansi ${rchip(x.ra)}</span></button></div>`}).join('');
+  $('#more').hidden=a.length<=st.n;
+  const on={ks:st.p!==''&&st.p==KS,slta:st.g==='SLTA',s1:st.g==='S-1/Sarjana',reset:false};
+  document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',on[c.dataset.c]));
+}
+function detail(btn){
+  const it=btn.parentElement,open=btn.getAttribute('aria-expanded')==='true';
+  btn.setAttribute('aria-expanded',!open);
+  const d=it.querySelector('.det');if(d)d.remove();
+  if(open)return;
+  const L=F.lists,r=F.rows[+btn.dataset.i],el=document.createElement('div');el.className='det';
+  el.innerHTML=`<dl><dt>Jurusan</dt><dd>${esc(L.pend[r[3]])}</dd><dt>Penghasilan</dt><dd>${esc(rp(r[8]))} – ${esc(rp(r[9]))} per bulan</dd><dt>Usia maksimal</dt><dd>${esc(r[7]??'–')} tahun</dd><dt>Jenis formasi</dt><dd>${esc(L.jf[r[5]])}${r[10]?' · ditandai disabilitas di SSCASN':''}</dd><dt>Unit penempatan</dt><dd>${esc(L.lok[r[4]])}</dd><dt>Uraian tugas</dt><dd>${esc(L.job[r[11]]||'–')}</dd></dl>`;
+  it.appendChild(el);
+}
+function bindF(){
+  let t;$('#q').oninput=e=>{clearTimeout(t);t=setTimeout(()=>{st.q=e.target.value;st.n=40;search()},160)};
+  const bind=(id,key,cb)=>$(id).onchange=e=>{st[key]=e.target.value;st.n=40;cb&&cb();search()};
+  bind('#fi','i');bind('#fp','p',kabOpts);bind('#fk','k');bind('#fg','g');bind('#fj','j');bind('#fs','s');
+  $('#more').onclick=()=>{st.n+=40;search()};
+  $('#res').onclick=e=>{const b=e.target.closest('button[data-i]');if(b)detail(b)};
+  const sync=()=>{$('#fi').value=st.i;$('#fp').value=st.p;kabOpts();$('#fg').value=st.g;$('#fj').value=st.j;$('#q').value=st.q;st.n=40;search()};
+  document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
+    const k=c.dataset.c;
+    if(k==='reset')Object.assign(st,{q:'',i:'',p:'',k:'',g:'',j:''});
+    if(k==='ks')st.p=st.p!==''&&st.p==KS?'':String(KS);
+    if(k==='slta')st.g=st.g==='SLTA'?'':'SLTA';
+    if(k==='s1')st.g=st.g==='S-1/Sarjana'?'':'S-1/Sarjana';
+    sync();
+  });
+  $('#kgo').onclick=()=>{Object.assign(st,{p:String(KS),k:'',i:'',q:'',g:'',j:''});sync();$('#cari').scrollIntoView({behavior:'smooth'})};
+}
+function schedule(){
+  const PH={d:['Pendaftaran','#2563eb'],a:['Administrasi','#f59e0b'],s:['SKD','#e11d48'],b:['SKB','#7c3aed'],z:['Hasil akhir','#16a34a']};
+  const S=[['d','27 Nov – 21 Des','Pendaftaran','2026-11-27','2026-12-21'],['a','5 – 8 Jan','Pengumuman hasil seleksi administrasi','2027-01-05','2027-01-08'],['a','9 – 11 Jan','Masa sanggah administrasi','2027-01-09','2027-01-11'],['a','14 – 16 Jan','Pengumuman pasca sanggah','2027-01-14','2027-01-16'],['s','27 Jan – 1 Feb','Pengumuman jadwal SKD','2027-01-27','2027-02-01'],['s','2 – 21 Feb','Pelaksanaan SKD','2027-02-02','2027-02-21'],['s','1 – 7 Mar','Pengumuman hasil SKD','2027-03-01','2027-03-07'],['b','24 – 29 Mar','Pengumuman jadwal SKB','2027-03-24','2027-03-29'],['b','30 Mar – 6 Apr','SKB metode CAT','2027-03-30','2027-04-06'],['b','3 – 12 Apr','SKB tambahan / non-CAT','2027-04-03','2027-04-12'],['z','15 – 20 Apr','Pra sanggah hasil integrasi akhir','2027-04-15','2027-04-20'],['z','21 – 23 Apr','Masa sanggah hasil akhir','2027-04-21','2027-04-23'],['z','29 Apr – 2 Mei','Pengumuman pasca sanggah akhir','2027-04-29','2027-05-02'],['z','3 – 17 Mei','Pengisian DRH','2027-05-03','2027-05-17']];
+  const now=Date.now();
+  $('#phl').innerHTML=Object.values(PH).map(([n,c])=>`<span><i style="background:${c}"></i>${esc(n)}</span>`).join('');
+  $('#sched').innerHTML=S.map(([p,d,l,a,b])=>{const on=now>=new Date(a+'T00:00:00+07:00')&&now<=new Date(b+'T23:59:59+07:00');return `<div class="sch${on?' now':''}" style="--c:${PH[p][1]}"><i></i><b>${esc(d)}</b><span>${esc(l)}</span></div>`}).join('');
+}
+async function getJSON(url,onp){
+  const r=await fetch(url);if(!r.ok)throw new Error(url+' '+r.status);
+  if(!r.body||!onp)return r.json();
+  const rd=r.body.getReader(),ch=[];let n=0;
+  for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);n+=value.length;onp(n)}
+  const b=new Uint8Array(n);let o=0;for(const c of ch){b.set(c,o);o+=c.length}
+  return JSON.parse(new TextDecoder().decode(b));
+}
+schedule();
+Promise.all([getJSON('data/harian.json'),getJSON('data/instansi.json').catch(()=>({}))]).then(([h,ins])=>{
+  H=h;for(const[k,v]of Object.entries(ins))I[k.toLowerCase()]=v;headline();
+  $('#foot').textContent=`Radar CASN by KancilHit4m · data pelamar ${when(H.pelamar[H.pelamar.length-1].ts)} · formasi ${when(H.formasi[H.formasi.length-1].fetched_at)} · situs tidak resmi, bukan milik BKN.`;
+  return getJSON('data/formasi.json',n=>{const t=`Memuat formasi… ${(n/1e6).toLocaleString('id-ID',{maximumFractionDigits:1})} MB diterima`;$('#count').textContent=t;$('#kkab').textContent=t;$('#prov').textContent=t});
+}).then(f=>{F=f;prepF();kalsel();provinces();bindF();search();}).catch(e=>{$('#count').textContent='Data gagal dimuat. Muat ulang halaman.';console.error(e)});
+}
+</script>
+</body>
+</html>
