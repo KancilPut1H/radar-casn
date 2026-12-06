@@ -639,6 +639,104 @@
      4430
     ]
    }
+  },
+  {
+   "date": "2026-12-06",
+   "fetched_at": "2026-12-06T11:54:15.000Z",
+   "formasi": 21429,
+   "kebutuhan": 132498,
+   "kalsel_formasi": 296,
+   "kalsel_kebutuhan": 969,
+   "ins": {
+    "Badan Gizi Nasional": [
+     552,
+     1618
+    ],
+    "Badan Intelijen Negara": [
+     202,
+     300
+    ],
+    "Badan Pemeriksa Keuangan": [
+     51,
+     952
+    ],
+    "Badan Pengawasan Keuangan dan Pembangunan": [
+     27,
+     2007
+    ],
+    "Badan Pusat Statistik": [
+     135,
+     7285
+    ],
+    "Badan Siber dan Sandi Negara": [
+     2,
+     200
+    ],
+    "Kejaksaan Republik Indonesia": [
+     30,
+     1660
+    ],
+    "Kementerian Agama": [
+     2319,
+     5840
+    ],
+    "Kementerian Hak Asasi Manusia": [
+     16,
+     1000
+    ],
+    "Kementerian Hukum": [
+     53,
+     1297
+    ],
+    "Kementerian Imigrasi dan Pemasyarakatan": [
+     206,
+     10629
+    ],
+    "Kementerian Kehutanan": [
+     3782,
+     70000
+    ],
+    "Kementerian Kelautan dan Perikanan": [
+     606,
+     2132
+    ],
+    "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional": [
+     173,
+     1049
+    ],
+    "Kementerian Kesehatan": [
+     9922,
+     12612
+    ],
+    "Kementerian Keuangan": [
+     158,
+     1915
+    ],
+    "Kementerian Koperasi": [
+     274,
+     986
+    ],
+    "Kementerian Luar Negeri": [
+     24,
+     285
+    ],
+    "Kementerian Pendidikan Dasar dan Menengah": [
+     1229,
+     3187
+    ],
+    "Kementerian Pertanian": [
+     1013,
+     2364
+    ],
+    "Kepolisian Negara": [
+     633,
+     750
+    ],
+    "Mahkamah Agung RI": [
+     22,
+     4430
+    ]
+   }
   }
  ]
 }
