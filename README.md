@@ -1,6 +1,6 @@
 # Radar CASN by KancilHit4m
 
-Pelacak formasi dan pelamar Seleksi CASN Nasional 2026, nasional dengan fokus Kalimantan Selatan.
+Pelacak formasi dan pelamar Seleksi CASN Nasional 2026, nasional dengan pilihan wilayah (unit pusat atau provinsi).
 
 - Formasi: API publik SSCASN BKN (event Seleksi CASN Nasional 2026), diperbarui harian.
 - Pelamar dan submit: rilis BKN per instansi sebagaimana dikutip media.
