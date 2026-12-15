@@ -47,13 +47,17 @@ def main():
     from PIL import Image
     changed = False
     for n in missing:
-        hit = next((f for m, f in pairs if m.lower() in n.lower() or n.lower() in m.lower()), None)
-        if not hit:
+        cands = sorted({f: m for m, f in pairs if m.lower() in n.lower() or n.lower() in m.lower()}.items(), key=lambda fm: -len(fm[1]))
+        raw = hit = None
+        for f, _m in cands:
+            for d in ('/assets/logo/casn_phtc_2026/', '/assets/logo/'):
+                try:
+                    raw = get(BASE + d + f); hit = f; break
+                except Exception as e:
+                    print('gagal unduh', d + f, e)
+            if raw: break
+        if not raw:
             print('tidak ada logo untuk', n); continue
-        try:
-            raw = get(f'{BASE}/assets/logo/casn_phtc_2026/{hit}')
-        except Exception as e:
-            print('gagal unduh', hit, e); continue
         im = Image.open(io.BytesIO(raw)).convert('RGBA')
         im.thumbnail((96, 96))
         short = re.sub(r'[^a-z0-9_-]', '', hit.replace('.webp', '').split('_')[-1].lower()) or 'logo'
