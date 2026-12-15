@@ -130,5 +130,11 @@
 "color": "#ac9515",
 "w": 160,
 "h": 160
+},
+"Kementerian Pendidikan Tinggi, Sains, dan Teknologi": {
+"logo": "logo/kemdiktisaintek.webp",
+"color": "#256eab",
+"w": 96,
+"h": 96
 }
 }
