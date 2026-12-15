@@ -25,7 +25,7 @@ def main():
     js_paths = set(re.findall(r'/_astro/[A-Za-z0-9_.-]+\.js', html))
     pairs = []
     seen = set()
-    queue = list(js_paths)
+    queue = sorted(js_paths, key=lambda p: 'logo' in p.lower())
     while queue and not pairs:
         p = queue.pop()
         if p in seen: continue
@@ -37,7 +37,11 @@ def main():
         found = re.findall(r'match:`([^`]+)`,file:`([^`]+\.webp)`', t)
         if found and 'casn_phtc_2026' in t:
             pairs = found; break
-        queue += [x for x in re.findall(r'/_astro/[A-Za-z0-9_.-]+\.js|\./[A-Za-z0-9_.-]+\.js', t) if x.startswith('/_astro/')]
+        for x in re.findall(r'/_astro/[A-Za-z0-9_.-]+\.js|\./[A-Za-z0-9_.-]+\.js', t):
+            x = '/_astro/' + x[2:] if x.startswith('./') else x
+            if x not in seen:
+                # utamakan berkas yang namanya mengandung "logo"
+                (queue.append if 'logo' in x.lower() else lambda v: queue.insert(0, v))(x)
     if not pairs:
         print('peta logo tidak ditemukan'); return
     from PIL import Image
