@@ -8,6 +8,7 @@ on:
     paths:
       - '.github/workflows/update-formasi.yml'
       - 'pipeline/fetch_api.py'
+      - 'pipeline/fetch_logos.py'
 
 permissions:
   contents: write
@@ -28,11 +29,15 @@ jobs:
         run: python3 pipeline/fetch_api.py /tmp/snapshot.json
       - name: Bangun data situs
         run: python3 pipeline/build.py formasi /tmp/snapshot.json pipeline/harian.json .
+      - name: Ambil logo instansi baru
+        run: |
+          pip install --quiet pillow
+          python3 pipeline/fetch_logos.py
       - name: Commit bila ada perubahan
         run: |
           git config user.name "radar-casn-bot"
           git config user.email "radar-casn-bot@users.noreply.github.com"
-          git add data/formasi.json data/harian.json pipeline/harian.json
+          git add data/formasi.json data/harian.json data/instansi.json logo pipeline/harian.json
           if git diff --cached --quiet; then echo "Tidak ada perubahan"; exit 0; fi
           git commit -m "Update formasi $(TZ=Asia/Jakarta date '+%Y-%m-%d %H:%M') WIB"
           for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
