@@ -14,7 +14,8 @@ const ABBR={'badan gizi nasional':'BGN','badan intelijen negara':'BIN','badan pe
 const abbr=n=>{const k=String(n).toLowerCase();return ABBR[k]||(k.startsWith('kementerian kependudukan')?'BKKBN':short(n))};
 const rcls=r=>r==null?'':r<1?'r0':r<10?'r1':'r2';
 const rchip=r=>r==null?'<span class="note">–</span>':`<span class="rt ${rcls(r)}">${esc(f1(r))}</span>`;
-const CLOSE=new Date('2026-12-21T23:59:59+07:00');
+const CLOSE=new Date('2026-12-27T23:59:59+07:00'); /* diperpanjang BKN dari 21 Des (bkn.go.id, 21/12/2026) */
+const SCHED=[['d','27 Nov – 27 Des','Pendaftaran','2026-11-27','2026-12-27'],['a','5 – 8 Jan','Pengumuman hasil seleksi administrasi','2027-01-05','2027-01-08'],['a','9 – 11 Jan','Masa sanggah administrasi','2027-01-09','2027-01-11'],['a','14 – 16 Jan','Pengumuman pasca sanggah','2027-01-14','2027-01-16'],['s','27 Jan – 1 Feb','Pengumuman jadwal SKD','2027-01-27','2027-02-01'],['s','2 – 21 Feb','Pelaksanaan SKD','2027-02-02','2027-02-21'],['s','1 – 7 Mar','Pengumuman hasil SKD','2027-03-01','2027-03-07'],['b','24 – 29 Mar','Pengumuman jadwal SKB','2027-03-24','2027-03-29'],['b','30 Mar – 6 Apr','SKB metode CAT','2027-03-30','2027-04-06'],['b','3 – 12 Apr','SKB tambahan / non-CAT','2027-04-03','2027-04-12'],['z','15 – 20 Apr','Pra sanggah hasil integrasi akhir','2027-04-15','2027-04-20'],['z','21 – 23 Apr','Masa sanggah hasil akhir','2027-04-21','2027-04-23'],['z','29 Apr – 2 Mei','Pengumuman pasca sanggah akhir','2027-04-29','2027-05-02'],['z','3 – 17 Mei','Pengisian DRH','2027-05-03','2027-05-17']];
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let H,F,I={},ratio={},sortMode='p',idx=[],PU=-1,W=LS.get('radarcasn_w',null),JUR=null,JORDER=[];
 const info=n=>I[String(n).toLowerCase()]||{};
@@ -76,8 +77,9 @@ function headline(){
   for(const r of rows)ratio[r.n.toLowerCase()]=r.r;
   const pct=latest.submit!=null?latest.submit/latest.total*100:null;
   const days=Math.max(0,Math.ceil((CLOSE-Date.now())/864e5));
-  $('#judul').textContent=`${fmt(latest.total)} orang sudah melamar CPNS 2026${pct!=null?`, baru ${f1(pct)}% yang submit`:''}`;
-  $('#sub').textContent=`Data pelamar BKN per ${when(latest.ts)}. Formasi SSCASN diambil ${when(FD.fetched_at)}. ${days?`Pendaftaran ditutup 21 Desember 2026, ${days} hari lagi.`:'Pendaftaran sudah ditutup 21 Desember 2026.'}`;
+  const nxt=SCHED.find(([,,,,b])=>Date.now()<=new Date(b+'T23:59:59+07:00').getTime());
+  $('#judul').textContent=`${fmt(latest.total)} orang sudah melamar CPNS 2026${pct!=null?`, ${days?'baru ':''}${f1(pct)}% yang submit`:''}`;
+  $('#sub').textContent=`Data pelamar BKN per ${when(latest.ts)}. Formasi SSCASN diambil ${when(FD.fetched_at)}. ${days?`Pendaftaran ditutup 27 Desember 2026 pukul 23.59 WIB, ${days} hari lagi.`:`Pendaftaran sudah ditutup 27 Desember 2026.${nxt?` Tahap berikutnya: ${nxt[2].toLowerCase()}, ${nxt[1]} ${nxt[4].slice(0,4)}.`:''}`}`;
   const dP=prev?latest.total-prev.total:null;
   const figs=[[fmt(latest.total),'pelamar',dP!=null?`+${fmt(dP)} sejak ${day(prev.ts)}`:''],[fmt(latest.submit),'sudah submit',pct!=null?`${f1(pct)}% dari pelamar`:''],[fmt(FD.formasi),'formasi',`${fmt(Object.keys(FD.ins).length)} instansi pusat`],[fmt(FD.kebutuhan),'kursi (kebutuhan)',`${f1(latest.total/FD.kebutuhan)} pelamar per kursi`],['…','kursi di wilayah pilihan','memuat formasi…']];
   $('#figs').innerHTML=figs.map(([n,l,d],i)=>`<div class="fig1"${i===4?' id="wfig"':''}><div class="n">${esc(n)}</div><div class="l">${esc(l)}</div><div class="d">${esc(d)}</div></div>`).join('');
@@ -102,7 +104,7 @@ function trend(){
     const mx=Math.max(...P.map(p=>p.total))*1.15;
     const x=t=>m.l+(t-t0)/(t1-t0)*(W-m.l-m.r),y=v=>Hh-m.b-(v/mx)*(Hh-m.t-m.b);
     let g=`<rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${Hh-m.t-m.b}" fill="var(--t-sky)" rx="6"/><line x1="${m.l}" x2="${W-m.r}" y1="${Hh-m.b}" y2="${Hh-m.b}" stroke="var(--line)"/>`;
-    const ticks=[['2026-11-27','27 Nov'],['2026-12-07','7 Des'],['2026-12-14','14 Des'],['2026-12-21','21 Des']];
+    const ticks=[['2026-11-27','27 Nov'],['2026-12-07','7 Des'],['2026-12-14','14 Des'],['2026-12-21','21 Des'],['2026-12-27','27 Des']];
     ticks.forEach(([d,l],i)=>{if(W<420&&i%2)return;const xx=x(new Date(d+'T00:00:00+07:00').getTime());g+=`<line x1="${xx}" x2="${xx}" y1="${Hh-m.b}" y2="${Hh-m.b+5}" stroke="var(--mute)"/><text x="${xx}" y="${Hh-m.b+20}" text-anchor="${i===ticks.length-1?'end':i?'middle':'start'}">${l}</text>`});
     const nx=x(Date.now());if(Date.now()<t1)g+=`<line x1="${nx}" x2="${nx}" y1="${m.t}" y2="${Hh-m.b}" stroke="var(--orange)" stroke-dasharray="3 4"/><text x="${nx}" y="${Hh-m.b+37}" text-anchor="middle" fill="var(--orange)">hari ini</text>`;
     const pts=P.map(p=>[x(new Date(p.ts).getTime()),y(p.total),p]);
@@ -150,7 +152,7 @@ function provinces(){
 }
 function schedule(){
   const PH={d:['Pendaftaran','#2563eb'],a:['Administrasi','#f59e0b'],s:['SKD','#e11d48'],b:['SKB','#7c3aed'],z:['Hasil akhir','#16a34a']};
-  const S=[['d','27 Nov – 21 Des','Pendaftaran','2026-11-27','2026-12-21'],['a','5 – 8 Jan','Pengumuman hasil seleksi administrasi','2027-01-05','2027-01-08'],['a','9 – 11 Jan','Masa sanggah administrasi','2027-01-09','2027-01-11'],['a','14 – 16 Jan','Pengumuman pasca sanggah','2027-01-14','2027-01-16'],['s','27 Jan – 1 Feb','Pengumuman jadwal SKD','2027-01-27','2027-02-01'],['s','2 – 21 Feb','Pelaksanaan SKD','2027-02-02','2027-02-21'],['s','1 – 7 Mar','Pengumuman hasil SKD','2027-03-01','2027-03-07'],['b','24 – 29 Mar','Pengumuman jadwal SKB','2027-03-24','2027-03-29'],['b','30 Mar – 6 Apr','SKB metode CAT','2027-03-30','2027-04-06'],['b','3 – 12 Apr','SKB tambahan / non-CAT','2027-04-03','2027-04-12'],['z','15 – 20 Apr','Pra sanggah hasil integrasi akhir','2027-04-15','2027-04-20'],['z','21 – 23 Apr','Masa sanggah hasil akhir','2027-04-21','2027-04-23'],['z','29 Apr – 2 Mei','Pengumuman pasca sanggah akhir','2027-04-29','2027-05-02'],['z','3 – 17 Mei','Pengisian DRH','2027-05-03','2027-05-17']];
+  const S=SCHED;
   const now=Date.now();
   $('#phl').innerHTML=Object.values(PH).map(([n,c])=>`<span><i style="background:${c}"></i>${esc(n)}</span>`).join('');
   $('#sched').innerHTML=S.map(([p,d,l,a,b])=>{const on=now>=new Date(a+'T00:00:00+07:00')&&now<=new Date(b+'T23:59:59+07:00');return `<div class="sch${on?' now':''}" style="--c:${PH[p][1]}"><i></i><b>${esc(d)}</b><span>${esc(l)}</span></div>`}).join('');
